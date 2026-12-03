@@ -184,7 +184,7 @@
       const posterImage = poster.querySelector('img');
       posterImage.src = posterFile + '.webp';
       // Only the opened year loads its large preview.
-      fetch(posterFile + '-large.txt')
+      fetch(posterFile + '-large.txt?v=1600')
         .then(response => response.ok ? response.text() : '')
         .then(encoded => {
           if (encoded) posterImage.src = 'data:image/webp;base64,' + encoded.trim();
