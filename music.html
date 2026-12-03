@@ -7,6 +7,20 @@
   <title>Music &mdash; Elena Herold</title>
   <link rel="stylesheet" href="styles.css?v=music-layout">
   <script src="site.js" defer></script>
+  <style>
+    .album-collection { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+    .album-collection h2 { color: var(--green); }
+    .album-collection p { color: var(--muted); margin: 0 0 1.25rem; }
+    .album-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.85rem, 2.4vw, 1.75rem); }
+    .album-grid a { display: block; color: var(--text); text-decoration: none; }
+    .album-grid a:hover .album-year, .album-grid a:focus-visible .album-year { text-decoration: underline; }
+    .album-grid a:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+    .album-grid img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: .25rem; }
+    .album-caption { display: flex; justify-content: space-between; gap: .25rem .5rem; flex-wrap: wrap; align-items: baseline; margin-top: .45rem; }
+    .album-year { font-weight: 650; }
+    .album-format { color: var(--muted); font-size: .75rem; }
+    @media (max-width: 640px) { .album-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  </style>
 </head>
 <body class="music-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -26,6 +40,60 @@
   <main id="main" class="compact-page">
     <div class="container">
       <div class="page-title"><h1>Music</h1></div>
+      <section class="album-collection" aria-labelledby="album-collection-title">
+        <div class="simple-heading"><h2 id="album-collection-title">Album of the Year</h2></div>
+        <p>Annual album collections from 2018 to 2025. Select a poster to open the printable PDF.</p>
+        <ul class="album-grid">
+          <li>
+            <a href="https://drive.google.com/file/d/1_tFXt3e4EPsXxyCJ7SRWxHlRoxLQNXzP/view?usp=drive_link" aria-label="Album of the Year 2025, printable PDF">
+              <img src="album-of-the-year-2025.webp" width="680" height="960" loading="lazy" decoding="async" alt="Album of the Year 2025 poster">
+              <span class="album-caption"><span class="album-year">2025</span><span class="album-format">Printable PDF</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="https://drive.google.com/file/d/1zklM_ABc1JLcR9QXhECsmVVVDhQ21-4d/view?usp=drive_link" aria-label="Album of the Year 2024, printable PDF">
+              <img src="album-of-the-year-2024.webp" width="680" height="960" loading="lazy" decoding="async" alt="Album of the Year 2024 poster">
+              <span class="album-caption"><span class="album-year">2024</span><span class="album-format">Printable PDF</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="https://drive.google.com/file/d/1--190-WZ_c4jbVRLH20lYayh-v99SyAA/view?usp=drive_link" aria-label="Album of the Year 2023, printable PDF">
+              <img src="album-of-the-year-2023.webp" width="680" height="960" loading="lazy" decoding="async" alt="Album of the Year 2023 poster">
+              <span class="album-caption"><span class="album-year">2023</span><span class="album-format">Printable PDF</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="https://drive.google.com/file/d/1SvuV4Kfg3WEFaeCTu1oXa63plB2bVs7G/view?usp=drive_link" aria-label="Album of the Year 2022, printable PDF">
+              <img src="album-of-the-year-2022.webp" width="680" height="960" loading="lazy" decoding="async" alt="Album of the Year 2022 poster">
+              <span class="album-caption"><span class="album-year">2022</span><span class="album-format">Printable PDF</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="https://drive.google.com/file/d/14jxBsT8AA4em2NQaVBaelq0bU2bglSq4/view?usp=drive_link" aria-label="Album of the Year 2021, printable PDF">
+              <img src="album-of-the-year-2021.webp" width="680" height="960" loading="lazy" decoding="async" alt="Album of the Year 2021 poster">
+              <span class="album-caption"><span class="album-year">2021</span><span class="album-format">Printable PDF</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="https://drive.google.com/file/d/1DFdcwL8pNA7SMyB2t9QKYJtLJeMHsPjK/view?usp=drive_link" aria-label="Album of the Year 2020, printable PDF">
+              <img src="album-of-the-year-2020.webp" width="680" height="960" loading="lazy" decoding="async" alt="Album of the Year 2020 poster">
+              <span class="album-caption"><span class="album-year">2020</span><span class="album-format">Printable PDF</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="https://drive.google.com/file/d/1tlVxCrH-wk7Lza1q05nvc_4EMxfsZYSd/view?usp=drive_link" aria-label="Album of the Year 2019, printable PDF">
+              <img src="album-of-the-year-2019.webp" width="680" height="960" loading="lazy" decoding="async" alt="Album of the Year 2019 poster">
+              <span class="album-caption"><span class="album-year">2019</span><span class="album-format">Printable PDF</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="https://drive.google.com/file/d/1fKxwBWBVDBuLkbXDAtQap177-e_-uwny/view?usp=drive_link" aria-label="Album of the Year 2018, printable PDF">
+              <img src="album-of-the-year-2018.webp" width="680" height="960" loading="lazy" decoding="async" alt="Album of the Year 2018 poster">
+              <span class="album-caption"><span class="album-year">2018</span><span class="album-format">Printable PDF</span></span>
+            </a>
+          </li>
+        </ul>
+      </section>
       <div class="music-content">
         <section>
           <div class="simple-heading"><h2>Album lists</h2></div>
