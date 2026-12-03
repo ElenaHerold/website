@@ -22,6 +22,22 @@
     .music-page .music-content > section:first-child { padding: 1.25rem 0 0; background: none; border: 0; border-top: 1px solid var(--line); }
     .album-format { color: var(--muted); font-size: .75rem; }
     @media (max-width: 640px) { .album-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .album-grid { --album-columns: 4; --album-gap: clamp(.85rem, 2.4vw, 1.75rem); gap: var(--album-gap); }
+    .album-grid > li:has(> .album-details[open]) { grid-column: 1 / -1; }
+    .album-grid > li:has(> .album-details[open]) > a { width: calc((100% - (var(--album-columns) - 1) * var(--album-gap)) / var(--album-columns)); }
+    .album-details { margin-top: .35rem; }
+    .album-details summary { width: fit-content; padding: .2rem 0; color: var(--green); font-size: .85rem; cursor: pointer; }
+    .album-details summary:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+    .album-details:not([open]) .album-hide, .album-details[open] .album-show { display: none; }
+    .album-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(1.25rem, 3vw, 2.5rem); margin: .85rem 0 0; padding-left: 1.8rem; }
+    .album-list li { padding: .65rem .15rem .65rem .25rem; border-top: 1px solid var(--line); }
+    .album-list li::marker { color: var(--muted); font-size: .75rem; font-variant-numeric: tabular-nums; }
+    .album-list-title, .album-list-title span { display: block; }
+    .album-list-title strong { font-weight: 650; }
+    .album-list-title span { color: var(--muted); font-size: .85rem; }
+    .album-list-services { display: flex; flex-wrap: wrap; gap: .25rem .95rem; margin-top: .24rem; }
+    .album-list-services a { color: var(--green); font-size: .8rem; text-decoration: underline; text-underline-offset: .15em; }
+    @media (max-width: 640px) { .album-grid { --album-columns: 2; } .album-list { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
 <body class="music-page">
@@ -51,6 +67,151 @@
               <img src="album-of-the-year-2025.webp" width="680" height="960" loading="lazy" decoding="async" alt="Album of the Year 2025 poster">
               <span class="album-caption"><span class="album-year">2025</span><span class="album-format">Printable PDF</span></span>
             </a>
+            <details class="album-details">
+              <summary><span class="album-show">Show albums</span><span class="album-hide">Hide albums</span></summary>
+              <ol class="album-list" aria-label="2025 albums in ranked order">
+                <li>
+                  <span class="album-list-title"><strong>Tether</strong><span>Annahstasia</span></span>
+                  <span class="album-list-services">
+                    <a href="https://open.spotify.com/album/3SBuk7ZuXQCJQ6IfrOPfyz" aria-label="Tether by Annahstasia on Spotify">Spotify</a>
+                    <a href="https://music.apple.com/us/album/1797843755" aria-label="Tether by Annahstasia on Apple Music">Apple Music</a>
+                  </span>
+                </li>
+                <li>
+                  <span class="album-list-title"><strong>Debí Tirar Más Fotos</strong><span>Bad Bunny</span></span>
+                  <span class="album-list-services">
+                    <a href="https://open.spotify.com/album/5K79FLRUCSysQnVESLcTdb" aria-label="Debí Tirar Más Fotos by Bad Bunny on Spotify">Spotify</a>
+                    <a href="https://music.apple.com/us/album/1787022393" aria-label="Debí Tirar Más Fotos by Bad Bunny on Apple Music">Apple Music</a>
+                  </span>
+                </li>
+                <li>
+                  <span class="album-list-title"><strong>Saya</strong><span>Saya Gray</span></span>
+                  <span class="album-list-services">
+                    <a href="https://open.spotify.com/album/4w5yIvQJ8vlxDnMyN8A8qE" aria-label="Saya by Saya Gray on Spotify">Spotify</a>
+                    <a href="https://music.apple.com/us/album/1755473266" aria-label="Saya by Saya Gray on Apple Music">Apple Music</a>
+                  </span>
+                </li>
+                <li>
+                  <span class="album-list-title"><strong>Getting Killed</strong><span>GEESE</span></span>
+                  <span class="album-list-services">
+                    <a href="https://open.spotify.com/album/0eeXb23yMW6EaIgm63xxPC" aria-label="Getting Killed by GEESE on Spotify">Spotify</a>
+                    <a href="https://music.apple.com/us/album/1818548779" aria-label="Getting Killed by GEESE on Apple Music">Apple Music</a>
+                  </span>
+                </li>
+                <li>
+                  <span class="album-list-title"><strong>Eusexua</strong><span>FKA twigs</span></span>
+                  <span class="album-list-services">
+                    <a href="https://open.spotify.com/album/3o1TOhMkU5FFMSJMDhXfdF" aria-label="Eusexua by FKA twigs on Spotify">Spotify</a>
+                    <a href="https://music.apple.com/us/album/1767658574" aria-label="Eusexua by FKA twigs on Apple Music">Apple Music</a>
+                  </span>
+                </li>
+                <li>
+                  <span class="album-list-title"><strong>That’s Showbiz Baby!</strong><span>JADE</span></span>
+                  <span class="album-list-services">
+                    <a href="https://open.spotify.com/album/4Q1Rf1xZ5OiQcCFnSAHdeE" aria-label="That’s Showbiz Baby! by JADE on Spotify">Spotify</a>
+                    <a href="https://music.apple.com/us/album/1813142774" aria-label="That’s Showbiz Baby! by JADE on Apple Music">Apple Music</a>
+                  </span>
+                </li>
+                <li>
+                  <span class="album-list-title"><strong>Sincerely,</strong><span>Kali Uchis</span></span>
+                  <span class="album-list-services">
+                    <a href="https://open.spotify.com/album/2XhNukk6jDysbSRL7VsqYb" aria-label="Sincerely, by Kali Uchis on Spotify">Spotify</a>
+                    <a href="https://music.apple.com/us/album/1804747038" aria-label="Sincerely, by Kali Uchis on Apple Music">Apple Music</a>
+                  </span>
+                </li>
+                <li>
+                  <span class="album-list-title"><strong>The Passionate Ones</strong><span>Nourished by Time</span></span>
+                  <span class="album-list-services">
+                    <a href="https://open.spotify.com/album/5Y3SsoA0yibZh5946vXgKS" aria-label="The Passionate Ones by Nourished by Time on Spotify">Spotify</a>
+                    <a href="https://music.apple.com/us/album/1807286924" aria-label="The Passionate Ones by Nourished by Time on Apple Music">Apple Music</a>
+                  </span>
+                </li>
+                <li>
+                  <span class="album-list-title"><strong>Something Beautiful</strong><span>Miley Cyrus</span></span>
+                  <span class="album-list-services">
+                    <a href="https://open.spotify.com/album/7h7smPzBYx8LOLI3ncM3vQ" aria-label="Something Beautiful by Miley Cyrus on Spotify">Spotify</a>
+                    <a href="https://music.apple.com/us/album/1804974240" aria-label="Something Beautiful by Miley Cyrus on Apple Music">Apple Music</a>
+                  </span>
+                </li>
+                <li>
+                  <span class="album-list-title"><strong>Devotion &amp; The Black Divine</strong><span>anaiis</span></span>
+                  <span class="album-list-services">
+                    <a href="https://open.spotify.com/album/7CojnTD4egy26jrFMeiXKD" aria-label="Devotion &amp; The Black Divine by anaiis on Spotify">Spotify</a>
+                    <a href="https://music.apple.com/us/album/1888308946" aria-label="Devotion &amp; The Black Divine by anaiis on Apple Music">Apple Music</a>
+                  </span>
+                </li>
+                <li>
+                  <span class="album-list-title"><strong>LUX</strong><span>Rosalía</span></span>
+                  <span class="album-list-services">
+                    <a href="https://open.spotify.com/album/3SUEJULSGgBDG1j4GQhfYY" aria-label="LUX by Rosalía on Spotify">Spotify</a>
+                    <a href="https://music.apple.com/us/album/1848167516" aria-label="LUX by Rosalía on Apple Music">Apple Music</a>
+                  </span>
+                </li>
+                <li>
+                  <span class="album-list-title"><strong>Tranquilizer</strong><span>Oneohtrix Point Never</span></span>
+                  <span class="album-list-services">
+                    <a href="https://open.spotify.com/album/4nOjUCw5rOroJp1JHcLZau" aria-label="Tranquilizer by Oneohtrix Point Never on Spotify">Spotify</a>
+                    <a href="https://music.apple.com/us/album/1840747238" aria-label="Tranquilizer by Oneohtrix Point Never on Apple Music">Apple Music</a>
+                  </span>
+                </li>
+                <li>
+                  <span class="album-list-title"><strong>Let God Sort ’Em Out</strong><span>Clipse</span></span>
+                  <span class="album-list-services">
+                    <a href="https://open.spotify.com/album/17ScNnJ0lSWajodZaRpHdQ" aria-label="Let God Sort ’Em Out by Clipse on Spotify">Spotify</a>
+                    <a href="https://music.apple.com/us/album/1825917340" aria-label="Let God Sort ’Em Out by Clipse on Apple Music">Apple Music</a>
+                  </span>
+                </li>
+                <li>
+                  <span class="album-list-title"><strong>SABLE, fABLE</strong><span>Bon Iver</span></span>
+                  <span class="album-list-services">
+                    <a href="https://open.spotify.com/album/3L3UjpXtom6T0Plt1j6l1T" aria-label="SABLE, fABLE by Bon Iver on Spotify">Spotify</a>
+                    <a href="https://music.apple.com/us/album/1791161215" aria-label="SABLE, fABLE by Bon Iver on Apple Music">Apple Music</a>
+                  </span>
+                </li>
+                <li>
+                  <span class="album-list-title"><strong>Through the Wall</strong><span>Rochelle Jordan</span></span>
+                  <span class="album-list-services">
+                    <a href="https://open.spotify.com/album/1vTquD47VNHtfuc5tVLI98" aria-label="Through the Wall by Rochelle Jordan on Spotify">Spotify</a>
+                    <a href="https://music.apple.com/us/album/1824330589" aria-label="Through the Wall by Rochelle Jordan on Apple Music">Apple Music</a>
+                  </span>
+                </li>
+                <li>
+                  <span class="album-list-title"><strong>Don’t Tap the Glass</strong><span>Tyler, the Creator</span></span>
+                  <span class="album-list-services">
+                    <a href="https://open.spotify.com/album/66dOCZnzAEgxWpG8DVjoUv" aria-label="Don’t Tap the Glass by Tyler, the Creator on Spotify">Spotify</a>
+                    <a href="https://music.apple.com/us/album/1828766736" aria-label="Don’t Tap the Glass by Tyler, the Creator on Apple Music">Apple Music</a>
+                  </span>
+                </li>
+                <li>
+                  <span class="album-list-title"><strong>I Love My Computer</strong><span>Ninajirachi</span></span>
+                  <span class="album-list-services">
+                    <a href="https://open.spotify.com/album/77CZUF57sYqgtznUe3OikQ" aria-label="I Love My Computer by Ninajirachi on Spotify">Spotify</a>
+                    <a href="https://music.apple.com/us/album/1824602984" aria-label="I Love My Computer by Ninajirachi on Apple Music">Apple Music</a>
+                  </span>
+                </li>
+                <li>
+                  <span class="album-list-title"><strong>Baby</strong><span>Dijon</span></span>
+                  <span class="album-list-services">
+                    <a href="https://open.spotify.com/album/3hKlec1wgYVJcI0YvwCFJB" aria-label="Baby by Dijon on Spotify">Spotify</a>
+                    <a href="https://music.apple.com/us/album/1832337743" aria-label="Baby by Dijon on Apple Music">Apple Music</a>
+                  </span>
+                </li>
+                <li>
+                  <span class="album-list-title"><strong>Cancionera</strong><span>Natalia Lafourcade</span></span>
+                  <span class="album-list-services">
+                    <a href="https://open.spotify.com/album/4gqGuqjdi0io8D0vgMPczu" aria-label="Cancionera by Natalia Lafourcade on Spotify">Spotify</a>
+                    <a href="https://music.apple.com/us/album/1801618079" aria-label="Cancionera by Natalia Lafourcade on Apple Music">Apple Music</a>
+                  </span>
+                </li>
+                <li>
+                  <span class="album-list-title"><strong>Black British Music</strong><span>Jim Legxacy</span></span>
+                  <span class="album-list-services">
+                    <a href="https://open.spotify.com/album/0uqw8DmJjWCODFySYWx47f" aria-label="Black British Music by Jim Legxacy on Spotify">Spotify</a>
+                    <a href="https://music.apple.com/us/album/1822840203" aria-label="Black British Music by Jim Legxacy on Apple Music">Apple Music</a>
+                  </span>
+                </li>
+              </ol>
+            </details>
           </li>
           <li>
             <a href="album-of-the-year-2024.pdf" aria-label="Album of the Year 2024, printable PDF">
