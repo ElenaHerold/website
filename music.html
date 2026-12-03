@@ -51,6 +51,16 @@
     .cover-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem; margin-top: 1.15rem; }
     .cover-actions form { margin: 0 0 0 auto; }
     .cover-actions button { padding: .3rem .6rem; color: var(--text); border: 1px solid var(--line); border-radius: .25rem; background: var(--surface); font: inherit; cursor: pointer; }
+    .cover-open-link { position: absolute; inset: 0; border-radius: inherit; }
+    .album-grid .cover-open-label { color: var(--green); text-decoration: underline; text-underline-offset: .15em; }
+    .cover-year-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: .55rem 1rem; justify-content: space-between; margin: 0 0 .65rem; }
+    .album-grid .cover-year-actions a { color: var(--green); text-decoration: underline; text-underline-offset: .15em; }
+    .album-collection .cover-hint { margin: 0 0 .9rem; font-size: .9rem; }
+    .music-page:not(.album-year-view) :is(.cover-year-actions, .cover-hint, .cover-spot),
+    .album-year-view :is(.cover-open-link, .cover-gallery-caption, .album-gallery-intro, .album-gallery-heading, .music-content),
+    .album-year-view .album-grid > li:not(.cover-year-card) { display: none; }
+    .album-year-view .album-grid { display: block; }
+    .album-year-view .cover-year-card { max-width: 680px; margin-inline: auto; }
   </style>
 </head>
 <body class="music-page">
@@ -72,8 +82,8 @@
     <div class="container">
       <div class="page-title"><h1>Music</h1></div>
       <section class="album-collection" aria-labelledby="album-collection-title">
-        <div class="simple-heading"><h2 id="album-collection-title">Album of the Year</h2></div>
-        <p>Annual album collections from 2018 to 2025. Select a poster to open the printable PDF.</p>
+        <div class="simple-heading album-gallery-heading"><h2 id="album-collection-title">Album of the Year</h2></div>
+        <p class="album-gallery-intro">Annual album collections from 2018 to 2025.</p>
         <ul class="album-grid">
           <li>
             <a href="album-of-the-year-2025.pdf" aria-label="Album of the Year 2025, printable PDF">
@@ -226,32 +236,37 @@
               </ol>
             </details>
           </li>
-          <li>
+          <li class="cover-year-card">
+            <div class="cover-year-actions">
+              <a href="music.html">All years</a>
+              <a href="album-of-the-year-2024.pdf" download="Album-of-the-Year-2024.pdf">Download poster (PDF)</a>
+            </div>
+            <p class="cover-hint" id="poster-2024-hint">Select a cover to listen on Spotify or Apple Music.</p>
             <div class="cover-poster" id="poster-2024" role="group" aria-label="2024 album covers" aria-describedby="poster-2024-hint">
               <img src="album-of-the-year-2024.webp" width="680" height="960" loading="lazy" decoding="async" alt="">
-              <button type="button" class="cover-spot" aria-label="Endlessness by Nala Sinephro" aria-haspopup="dialog" style="--cover-column: 0; --cover-row: 0" data-title="Endlessness" data-artist="Nala Sinephro" data-spotify="51CQQ3tQLRZlZJZ5jcpoGE" data-apple="1752836259"></button>
-              <button type="button" class="cover-spot" aria-label="Bird’s Eye by Ravyn Lenae" aria-haspopup="dialog" style="--cover-column: 1; --cover-row: 0" data-title="Bird’s Eye" data-artist="Ravyn Lenae" data-spotify="1uE3dRPe3SrGdNhd1nWlSa" data-apple="1743852410"></button>
-              <button type="button" class="cover-spot" aria-label="Imaginal Disk by Magdalena Bay" aria-haspopup="dialog" style="--cover-column: 2; --cover-row: 0" data-title="Imaginal Disk" data-artist="Magdalena Bay" data-spotify="2Htq1sHgmdGffojIBM6Q1s" data-apple="1751414757"></button>
-              <button type="button" class="cover-spot" aria-label="Only God Was Above Us by Vampire Weekend" aria-haspopup="dialog" style="--cover-column: 3; --cover-row: 0" data-title="Only God Was Above Us" data-artist="Vampire Weekend" data-spotify="1W04wu2W4OIcuiNc5AMB3y" data-apple="1728945682"></button>
-              <button type="button" class="cover-spot" aria-label="BRAT by Charli xcx" aria-haspopup="dialog" style="--cover-column: 0; --cover-row: 1" data-title="BRAT" data-artist="Charli xcx" data-spotify="2lIZef4lzdvZkiiCzvPKj7" data-apple="1739079974"></button>
-              <button type="button" class="cover-spot" aria-label="My Method Actor by Nilüfer Yanya" aria-haspopup="dialog" style="--cover-column: 1; --cover-row: 1" data-title="My Method Actor" data-artist="Nilüfer Yanya" data-spotify="4BBVZgRsWeNVgGmub6LY3p" data-apple="1743430197"></button>
-              <button type="button" class="cover-spot" aria-label="Fearless Movement by Kamasi Washington" aria-haspopup="dialog" style="--cover-column: 2; --cover-row: 1" data-title="Fearless Movement" data-artist="Kamasi Washington" data-spotify="0Jy18n9qpKS4RyDYmaPpdL" data-apple="1729582490"></button>
-              <button type="button" class="cover-spot" aria-label="Silence Is Loud by Nia Archives" aria-haspopup="dialog" style="--cover-column: 3; --cover-row: 1" data-title="Silence Is Loud" data-artist="Nia Archives" data-spotify="7aIsJRcf04ZeFiU1Fa70Cq" data-apple="1729389430"></button>
-              <button type="button" class="cover-spot" aria-label="Two Star &amp; the Dream Police by Mk.gee" aria-haspopup="dialog" style="--cover-column: 0; --cover-row: 2" data-title="Two Star &amp; the Dream Police" data-artist="Mk.gee" data-spotify="6DlLdXBGCsSDPOV8R2pCl7" data-apple="1882613139"></button>
-              <button type="button" class="cover-spot" aria-label="The Great American Bar Scene by Zach Bryan" aria-haspopup="dialog" style="--cover-column: 1; --cover-row: 2" data-title="The Great American Bar Scene" data-artist="Zach Bryan" data-spotify="1U0Z7QjSzlg3gMeUOuUldz" data-apple="1819829616"></button>
-              <button type="button" class="cover-spot" aria-label="Dunya by Mustafa" aria-haspopup="dialog" style="--cover-column: 2; --cover-row: 2" data-title="Dunya" data-artist="Mustafa" data-spotify="16sGrLUTzqz0Z43j9qMn8S" data-apple="1746818527"></button>
-              <button type="button" class="cover-spot" aria-label="CHROMAKOPIA by Tyler, the Creator" aria-haspopup="dialog" style="--cover-column: 3; --cover-row: 2" data-title="CHROMAKOPIA" data-artist="Tyler, the Creator" data-spotify="0U28P0QVB1QRxpqp5IHOlH" data-apple="1776500452"></button>
-              <button type="button" class="cover-spot" aria-label="Cascade by Floating Points" aria-haspopup="dialog" style="--cover-column: 0; --cover-row: 3" data-title="Cascade" data-artist="Floating Points" data-spotify="4IYnAmZ8GvmNFF2ZxxKT8L" data-apple="1752875352"></button>
-              <button type="button" class="cover-spot" aria-label="Prelude to Ecstasy by The Last Dinner Party" aria-haspopup="dialog" style="--cover-column: 1; --cover-row: 3" data-title="Prelude to Ecstasy" data-artist="The Last Dinner Party" data-spotify="1ycq58KRtWt3wFtbuIkvLn" data-apple="1712721350"></button>
-              <button type="button" class="cover-spot" aria-label="GNX by Kendrick Lamar" aria-haspopup="dialog" style="--cover-column: 2; --cover-row: 3" data-title="GNX" data-artist="Kendrick Lamar" data-spotify="0hvT3yIEysuuvkK73vgdcW" data-apple="1781316864"></button>
-              <button type="button" class="cover-spot" aria-label="HIT ME HARD AND SOFT by Billie Eilish" aria-haspopup="dialog" style="--cover-column: 3; --cover-row: 3" data-title="HIT ME HARD AND SOFT" data-artist="Billie Eilish" data-spotify="7aJuG4TFXa2hmE4z1yxc3n" data-apple="1739659134"></button>
-              <button type="button" class="cover-spot" aria-label="ORQUÍDEAS by Kali Uchis" aria-haspopup="dialog" style="--cover-column: 0; --cover-row: 4" data-title="ORQUÍDEAS" data-artist="Kali Uchis" data-spotify="5U20AVSsUvycGtWip4XQfo" data-apple="1710860376"></button>
-              <button type="button" class="cover-spot" aria-label="King of the Mischievous South Vol. 2 by Denzel Curry" aria-haspopup="dialog" style="--cover-column: 1; --cover-row: 4" data-title="King of the Mischievous South Vol. 2" data-artist="Denzel Curry" data-spotify="6LoDd1G8en4TcqdSg7yqrV" data-apple="1746800438"></button>
-              <button type="button" class="cover-spot" aria-label="Romance by Fontaines D.C." aria-haspopup="dialog" style="--cover-column: 2; --cover-row: 4" data-title="Romance" data-artist="Fontaines D.C." data-spotify="287QQ922OsJYh8aFNGdJG5" data-apple="1737990072"></button>
-              <button type="button" class="cover-spot" aria-label="Glimmer of God by Jean Dawson" aria-haspopup="dialog" style="--cover-column: 3; --cover-row: 4" data-title="Glimmer of God" data-artist="Jean Dawson" data-spotify="2sdEcm60h3HBZkd5k7SkRh" data-apple="1773193822"></button>
+              <a class="cover-open-link" href="?year=2024" aria-label="Open the 2024 album collection"></a>
+              <button type="button" class="cover-spot" aria-label="Endlessness by Nala Sinephro" aria-haspopup="dialog" style="--cover-column: 0; --cover-row: 0" data-title="Endlessness" data-artist="Nala Sinephro" data-spotify="51CQQ3tQLRZlZJZ5jcpoGE" data-apple="1752836259" data-album="01"></button>
+              <button type="button" class="cover-spot" aria-label="Bird’s Eye by Ravyn Lenae" aria-haspopup="dialog" style="--cover-column: 1; --cover-row: 0" data-title="Bird’s Eye" data-artist="Ravyn Lenae" data-spotify="1uE3dRPe3SrGdNhd1nWlSa" data-apple="1743852410" data-album="02"></button>
+              <button type="button" class="cover-spot" aria-label="Imaginal Disk by Magdalena Bay" aria-haspopup="dialog" style="--cover-column: 2; --cover-row: 0" data-title="Imaginal Disk" data-artist="Magdalena Bay" data-spotify="2Htq1sHgmdGffojIBM6Q1s" data-apple="1751414757" data-album="03"></button>
+              <button type="button" class="cover-spot" aria-label="Only God Was Above Us by Vampire Weekend" aria-haspopup="dialog" style="--cover-column: 3; --cover-row: 0" data-title="Only God Was Above Us" data-artist="Vampire Weekend" data-spotify="1W04wu2W4OIcuiNc5AMB3y" data-apple="1728945682" data-album="04"></button>
+              <button type="button" class="cover-spot" aria-label="BRAT by Charli xcx" aria-haspopup="dialog" style="--cover-column: 0; --cover-row: 1" data-title="BRAT" data-artist="Charli xcx" data-spotify="2lIZef4lzdvZkiiCzvPKj7" data-apple="1739079974" data-album="05"></button>
+              <button type="button" class="cover-spot" aria-label="My Method Actor by Nilüfer Yanya" aria-haspopup="dialog" style="--cover-column: 1; --cover-row: 1" data-title="My Method Actor" data-artist="Nilüfer Yanya" data-spotify="4BBVZgRsWeNVgGmub6LY3p" data-apple="1743430197" data-album="06"></button>
+              <button type="button" class="cover-spot" aria-label="Fearless Movement by Kamasi Washington" aria-haspopup="dialog" style="--cover-column: 2; --cover-row: 1" data-title="Fearless Movement" data-artist="Kamasi Washington" data-spotify="0Jy18n9qpKS4RyDYmaPpdL" data-apple="1729582490" data-album="07"></button>
+              <button type="button" class="cover-spot" aria-label="Silence Is Loud by Nia Archives" aria-haspopup="dialog" style="--cover-column: 3; --cover-row: 1" data-title="Silence Is Loud" data-artist="Nia Archives" data-spotify="7aIsJRcf04ZeFiU1Fa70Cq" data-apple="1729389430" data-album="08"></button>
+              <button type="button" class="cover-spot" aria-label="Two Star &amp; the Dream Police by Mk.gee" aria-haspopup="dialog" style="--cover-column: 0; --cover-row: 2" data-title="Two Star &amp; the Dream Police" data-artist="Mk.gee" data-spotify="6DlLdXBGCsSDPOV8R2pCl7" data-apple="1882613139" data-album="09"></button>
+              <button type="button" class="cover-spot" aria-label="The Great American Bar Scene by Zach Bryan" aria-haspopup="dialog" style="--cover-column: 1; --cover-row: 2" data-title="The Great American Bar Scene" data-artist="Zach Bryan" data-spotify="1U0Z7QjSzlg3gMeUOuUldz" data-apple="1819829616" data-album="10"></button>
+              <button type="button" class="cover-spot" aria-label="Dunya by Mustafa" aria-haspopup="dialog" style="--cover-column: 2; --cover-row: 2" data-title="Dunya" data-artist="Mustafa" data-spotify="16sGrLUTzqz0Z43j9qMn8S" data-apple="1746818527" data-album="11"></button>
+              <button type="button" class="cover-spot" aria-label="CHROMAKOPIA by Tyler, the Creator" aria-haspopup="dialog" style="--cover-column: 3; --cover-row: 2" data-title="CHROMAKOPIA" data-artist="Tyler, the Creator" data-spotify="0U28P0QVB1QRxpqp5IHOlH" data-apple="1776500452" data-album="12"></button>
+              <button type="button" class="cover-spot" aria-label="Cascade by Floating Points" aria-haspopup="dialog" style="--cover-column: 0; --cover-row: 3" data-title="Cascade" data-artist="Floating Points" data-spotify="4IYnAmZ8GvmNFF2ZxxKT8L" data-apple="1752875352" data-album="13"></button>
+              <button type="button" class="cover-spot" aria-label="Prelude to Ecstasy by The Last Dinner Party" aria-haspopup="dialog" style="--cover-column: 1; --cover-row: 3" data-title="Prelude to Ecstasy" data-artist="The Last Dinner Party" data-spotify="1ycq58KRtWt3wFtbuIkvLn" data-apple="1712721350" data-album="14"></button>
+              <button type="button" class="cover-spot" aria-label="GNX by Kendrick Lamar" aria-haspopup="dialog" style="--cover-column: 2; --cover-row: 3" data-title="GNX" data-artist="Kendrick Lamar" data-spotify="0hvT3yIEysuuvkK73vgdcW" data-apple="1781316864" data-album="15"></button>
+              <button type="button" class="cover-spot" aria-label="HIT ME HARD AND SOFT by Billie Eilish" aria-haspopup="dialog" style="--cover-column: 3; --cover-row: 3" data-title="HIT ME HARD AND SOFT" data-artist="Billie Eilish" data-spotify="7aJuG4TFXa2hmE4z1yxc3n" data-apple="1739659134" data-album="16"></button>
+              <button type="button" class="cover-spot" aria-label="ORQUÍDEAS by Kali Uchis" aria-haspopup="dialog" style="--cover-column: 0; --cover-row: 4" data-title="ORQUÍDEAS" data-artist="Kali Uchis" data-spotify="5U20AVSsUvycGtWip4XQfo" data-apple="1710860376" data-album="17"></button>
+              <button type="button" class="cover-spot" aria-label="King of the Mischievous South Vol. 2 by Denzel Curry" aria-haspopup="dialog" style="--cover-column: 1; --cover-row: 4" data-title="King of the Mischievous South Vol. 2" data-artist="Denzel Curry" data-spotify="6LoDd1G8en4TcqdSg7yqrV" data-apple="1746800438" data-album="18"></button>
+              <button type="button" class="cover-spot" aria-label="Romance by Fontaines D.C." aria-haspopup="dialog" style="--cover-column: 2; --cover-row: 4" data-title="Romance" data-artist="Fontaines D.C." data-spotify="287QQ922OsJYh8aFNGdJG5" data-apple="1737990072" data-album="19"></button>
+              <button type="button" class="cover-spot" aria-label="Glimmer of God by Jean Dawson" aria-haspopup="dialog" style="--cover-column: 3; --cover-row: 4" data-title="Glimmer of God" data-artist="Jean Dawson" data-spotify="2sdEcm60h3HBZkd5k7SkRh" data-apple="1773193822" data-album="20"></button>
             </div>
-            <span class="album-caption"><span class="album-year">2024</span><a class="cover-pdf album-format" href="album-of-the-year-2024.pdf" aria-label="Album of the Year 2024, printable PDF">Printable PDF</a></span>
-            <p class="cover-hint" id="poster-2024-hint">Select a cover to listen</p>
+            <span class="album-caption cover-gallery-caption"><span class="album-year">2024</span><a class="cover-open-label album-format" href="?year=2024" aria-hidden="true" tabindex="-1">Open 2024</a></span>
           </li>
           <li>
             <a href="album-of-the-year-2023.pdf" aria-label="Album of the Year 2023, printable PDF">
@@ -331,9 +346,7 @@
   <script>
     const poster2024 = document.getElementById('poster-2024');
     const listeningDialog = document.getElementById('album-listening-dialog');
-    poster2024.addEventListener('click', event => {
-      const cover = event.target.closest('.cover-spot');
-      if (!cover) return;
+    function openAlbum(cover) {
       const { title, artist, spotify, apple } = cover.dataset;
       document.getElementById('cover-album-title').textContent = title;
       document.getElementById('cover-album-artist').textContent = artist;
@@ -341,7 +354,23 @@
       document.getElementById('cover-apple').href = 'https://music.apple.com/us/album/' + apple;
       cover.focus({ preventScroll: true });
       listeningDialog.showModal();
+    }
+
+    poster2024.addEventListener('click', event => {
+      const cover = event.target.closest('.cover-spot');
+      if (cover) openAlbum(cover);
     });
+
+    const albumView = new URLSearchParams(location.search);
+    if (albumView.get('year') === '2024') {
+      document.body.classList.add('album-year-view');
+      document.querySelector('.page-title h1').textContent = 'Album of the Year 2024';
+      document.title = 'Album of the Year 2024 — Elena Herold';
+      document.querySelector('.album-collection').removeAttribute('aria-labelledby');
+      const albumNumber = albumView.get('album');
+      const cover = [...poster2024.querySelectorAll('.cover-spot')].find(button => button.dataset.album === albumNumber);
+      if (cover) openAlbum(cover);
+    }
   </script>
 </body>
 </html>
