@@ -8,59 +8,34 @@
   <link rel="stylesheet" href="styles.css?v=music-layout">
   <script src="site.js" defer></script>
   <style>
+    .music-page [hidden] { display: none !important; }
     .album-collection { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
-    .album-collection h2 { color: var(--green); }
-    .album-collection p { color: var(--muted); margin: 0 0 1.25rem; }
+    .album-collection h2, .album-tile span, .year-actions a, .listening-dialog a { color: var(--green); }
+    .album-collection p, .year-hint, .listening-dialog p { color: var(--muted); }
+    .album-collection p { margin: 0 0 1.25rem; }
     .album-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.85rem, 2.4vw, 1.75rem); }
-    .album-grid a { display: block; color: var(--text); text-decoration: none; }
-    .album-grid a:hover .album-year, .album-grid a:focus-visible .album-year { text-decoration: underline; }
-    .album-grid a:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
-    .album-grid img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: .25rem; }
-    .album-caption { display: flex; justify-content: space-between; gap: .25rem .5rem; flex-wrap: wrap; align-items: baseline; margin-top: .45rem; }
-    .album-year { font-weight: 650; }
+    .album-tile { display: block; width: fit-content; text-decoration: none; }
+    .album-tile:hover span, .album-tile:focus-visible span { text-decoration: underline; }
+    .album-tile img, .year-poster img { display: block; width: 100%; height: auto; border-radius: .25rem; }
+    .album-tile img { border: 1px solid var(--line); }
+    .album-tile span { display: block; margin-top: .45rem; font-weight: 650; }
     .music-page .music-content { grid-template-columns: minmax(0, 1fr); }
     .music-page .music-content > section:first-child { padding: 1.25rem 0 0; background: none; border: 0; border-top: 1px solid var(--line); }
-    .album-format { color: var(--muted); font-size: .75rem; }
-    @media (max-width: 640px) { .album-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .album-grid { --album-columns: 4; --album-gap: clamp(.85rem, 2.4vw, 1.75rem); gap: var(--album-gap); }
-    .album-grid > li:has(> .album-details[open]) { grid-column: 1 / -1; }
-    .album-grid > li:has(> .album-details[open]) > a { width: calc((100% - (var(--album-columns) - 1) * var(--album-gap)) / var(--album-columns)); }
-    .album-details { margin-top: .35rem; }
-    .album-details summary { width: fit-content; padding: .2rem 0; color: var(--green); font-size: .85rem; cursor: pointer; }
-    .album-details summary:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
-    .album-details:not([open]) .album-hide, .album-details[open] .album-show { display: none; }
-    .album-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(1.25rem, 3vw, 2.5rem); margin: .85rem 0 0; padding-left: 1.8rem; }
-    .album-list li { padding: .65rem .15rem .65rem .25rem; border-top: 1px solid var(--line); }
-    .album-list li::marker { color: var(--muted); font-size: .75rem; font-variant-numeric: tabular-nums; }
-    .album-list-title, .album-list-title span { display: block; }
-    .album-list-title strong { font-weight: 650; }
-    .album-list-title span { color: var(--muted); font-size: .85rem; }
-    .album-list-services { display: flex; flex-wrap: wrap; gap: .25rem .95rem; margin-top: .24rem; }
-    .album-list-services a { color: var(--green); font-size: .8rem; text-decoration: underline; text-underline-offset: .15em; }
-    @media (max-width: 640px) { .album-grid { --album-columns: 2; } .album-list { grid-template-columns: minmax(0, 1fr); } }
-    .cover-poster { position: relative; border: 1px solid var(--line); border-radius: .25rem; }
-    .album-grid .cover-poster img { border: 0; border-radius: inherit; }
-    .cover-spot { position: absolute; left: calc(5% + var(--cover-column) * 22.9%); top: calc(10.73% + var(--cover-row) * 17.5%); width: 19.56%; height: 13.85%; padding: 0; background: transparent; border: 0; cursor: pointer; touch-action: manipulation; }
+    .year-view { max-width: 680px; margin: 0 auto 3rem; }
+    .year-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: .55rem 1rem; justify-content: space-between; }
+    .year-actions a, .listening-dialog a { text-decoration: underline; text-underline-offset: .15em; }
+    .year-hint { margin: .65rem 0 .9rem; font-size: .9rem; }
+    .year-poster { position: relative; border: 1px solid var(--line); border-radius: .25rem; }
+    .cover-spot { position: absolute; padding: 0; background: transparent; border: 0; cursor: pointer; touch-action: manipulation; }
     .cover-spot:hover, .cover-spot:focus-visible { outline: 2px solid #fff; outline-offset: -2px; box-shadow: 0 0 0 2px #202020; }
-    .album-grid .cover-pdf, .cover-dialog a { color: var(--green); text-decoration: underline; text-underline-offset: .15em; }
-    .album-collection .cover-hint { margin: .35rem 0 0; font-size: .8rem; }
-    .cover-dialog { width: min(25rem, calc(100% - 2rem)); max-width: none; padding: 1.4rem; border: 1px solid var(--line); border-radius: .55rem; background: var(--surface); color: var(--text); }
-    .cover-dialog::backdrop { background: rgb(0 0 0 / 55%); }
-    .cover-dialog h2 { margin: 0 0 .2rem; font-size: 1.25rem; }
-    .cover-dialog p { margin: 0; color: var(--muted); }
-    .cover-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem; margin-top: 1.15rem; }
-    .cover-actions form { margin: 0 0 0 auto; }
-    .cover-actions button { padding: .3rem .6rem; color: var(--text); border: 1px solid var(--line); border-radius: .25rem; background: var(--surface); font: inherit; cursor: pointer; }
-    .cover-open-link { position: absolute; inset: 0; border-radius: inherit; }
-    .album-grid .cover-open-label { color: var(--green); text-decoration: underline; text-underline-offset: .15em; }
-    .cover-year-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: .55rem 1rem; justify-content: space-between; margin: 0 0 .65rem; }
-    .album-grid .cover-year-actions a { color: var(--green); text-decoration: underline; text-underline-offset: .15em; }
-    .album-collection .cover-hint { margin: 0 0 .9rem; font-size: .9rem; }
-    .music-page:not(.album-year-view) :is(.cover-year-actions, .cover-hint, .cover-spot),
-    .album-year-view :is(.cover-open-link, .cover-gallery-caption, .album-gallery-intro, .album-gallery-heading, .music-content),
-    .album-year-view .album-grid > li:not(.cover-year-card) { display: none; }
-    .album-year-view .album-grid { display: block; }
-    .album-year-view .cover-year-card { max-width: 680px; margin-inline: auto; }
+    .listening-dialog { width: min(25rem, calc(100% - 2rem)); max-width: none; padding: 1.4rem; border: 1px solid var(--line); border-radius: .55rem; background: var(--surface); color: var(--text); }
+    .listening-dialog::backdrop { background: rgb(0 0 0 / 55%); }
+    .listening-dialog h2 { margin: 0 0 .2rem; font-size: 1.25rem; }
+    .listening-dialog p { margin: 0; }
+    .listening-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem; margin-top: 1.15rem; }
+    .listening-actions form { margin: 0 0 0 auto; }
+    .listening-actions button { padding: .3rem .6rem; color: var(--text); border: 1px solid var(--line); border-radius: .25rem; background: var(--surface); font: inherit; cursor: pointer; }
+    @media (max-width: 640px) { .album-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   </style>
 </head>
 <body class="music-page">
@@ -80,231 +55,70 @@
   </header>
   <main id="main" class="compact-page">
     <div class="container">
-      <div class="page-title"><h1>Music</h1></div>
-      <section class="album-collection" aria-labelledby="album-collection-title">
-        <div class="simple-heading album-gallery-heading"><h2 id="album-collection-title">Album of the Year</h2></div>
-        <p class="album-gallery-intro">Annual album collections from 2018 to 2025.</p>
+      <div class="page-title"><h1 id="music-title">Music</h1></div>
+      <section class="album-collection" id="album-collection" aria-labelledby="album-collection-title">
+        <div class="simple-heading"><h2 id="album-collection-title">Album of the Year</h2></div>
+        <p>Annual album collections from 2018 to 2025.</p>
         <ul class="album-grid">
           <li>
-            <a href="album-of-the-year-2025.pdf" aria-label="Album of the Year 2025, printable PDF">
-              <img src="album-of-the-year-2025.webp" width="680" height="960" loading="lazy" decoding="async" alt="Album of the Year 2025 poster">
-              <span class="album-caption"><span class="album-year">2025</span><span class="album-format">Printable PDF</span></span>
+            <a class="album-tile" href="?year=2025" aria-label="Open the 2025 album collection">
+              <img src="album-of-the-year-2025.webp" width="680" height="960" loading="lazy" decoding="async" alt="">
+              <span>2025</span>
             </a>
-            <details class="album-details">
-              <summary><span class="album-show">Show albums</span><span class="album-hide">Hide albums</span></summary>
-              <ol class="album-list" aria-label="2025 albums in ranked order">
-                <li>
-                  <span class="album-list-title"><strong>Tether</strong><span>Annahstasia</span></span>
-                  <span class="album-list-services">
-                    <a href="https://open.spotify.com/album/3SBuk7ZuXQCJQ6IfrOPfyz" aria-label="Tether by Annahstasia on Spotify">Spotify</a>
-                    <a href="https://music.apple.com/us/album/1797843755" aria-label="Tether by Annahstasia on Apple Music">Apple Music</a>
-                  </span>
-                </li>
-                <li>
-                  <span class="album-list-title"><strong>Debí Tirar Más Fotos</strong><span>Bad Bunny</span></span>
-                  <span class="album-list-services">
-                    <a href="https://open.spotify.com/album/5K79FLRUCSysQnVESLcTdb" aria-label="Debí Tirar Más Fotos by Bad Bunny on Spotify">Spotify</a>
-                    <a href="https://music.apple.com/us/album/1787022393" aria-label="Debí Tirar Más Fotos by Bad Bunny on Apple Music">Apple Music</a>
-                  </span>
-                </li>
-                <li>
-                  <span class="album-list-title"><strong>Saya</strong><span>Saya Gray</span></span>
-                  <span class="album-list-services">
-                    <a href="https://open.spotify.com/album/4w5yIvQJ8vlxDnMyN8A8qE" aria-label="Saya by Saya Gray on Spotify">Spotify</a>
-                    <a href="https://music.apple.com/us/album/1755473266" aria-label="Saya by Saya Gray on Apple Music">Apple Music</a>
-                  </span>
-                </li>
-                <li>
-                  <span class="album-list-title"><strong>Getting Killed</strong><span>GEESE</span></span>
-                  <span class="album-list-services">
-                    <a href="https://open.spotify.com/album/0eeXb23yMW6EaIgm63xxPC" aria-label="Getting Killed by GEESE on Spotify">Spotify</a>
-                    <a href="https://music.apple.com/us/album/1818548779" aria-label="Getting Killed by GEESE on Apple Music">Apple Music</a>
-                  </span>
-                </li>
-                <li>
-                  <span class="album-list-title"><strong>Eusexua</strong><span>FKA twigs</span></span>
-                  <span class="album-list-services">
-                    <a href="https://open.spotify.com/album/3o1TOhMkU5FFMSJMDhXfdF" aria-label="Eusexua by FKA twigs on Spotify">Spotify</a>
-                    <a href="https://music.apple.com/us/album/1767658574" aria-label="Eusexua by FKA twigs on Apple Music">Apple Music</a>
-                  </span>
-                </li>
-                <li>
-                  <span class="album-list-title"><strong>That’s Showbiz Baby!</strong><span>JADE</span></span>
-                  <span class="album-list-services">
-                    <a href="https://open.spotify.com/album/4Q1Rf1xZ5OiQcCFnSAHdeE" aria-label="That’s Showbiz Baby! by JADE on Spotify">Spotify</a>
-                    <a href="https://music.apple.com/us/album/1813142774" aria-label="That’s Showbiz Baby! by JADE on Apple Music">Apple Music</a>
-                  </span>
-                </li>
-                <li>
-                  <span class="album-list-title"><strong>Sincerely,</strong><span>Kali Uchis</span></span>
-                  <span class="album-list-services">
-                    <a href="https://open.spotify.com/album/2XhNukk6jDysbSRL7VsqYb" aria-label="Sincerely, by Kali Uchis on Spotify">Spotify</a>
-                    <a href="https://music.apple.com/us/album/1804747038" aria-label="Sincerely, by Kali Uchis on Apple Music">Apple Music</a>
-                  </span>
-                </li>
-                <li>
-                  <span class="album-list-title"><strong>The Passionate Ones</strong><span>Nourished by Time</span></span>
-                  <span class="album-list-services">
-                    <a href="https://open.spotify.com/album/5Y3SsoA0yibZh5946vXgKS" aria-label="The Passionate Ones by Nourished by Time on Spotify">Spotify</a>
-                    <a href="https://music.apple.com/us/album/1807286924" aria-label="The Passionate Ones by Nourished by Time on Apple Music">Apple Music</a>
-                  </span>
-                </li>
-                <li>
-                  <span class="album-list-title"><strong>Something Beautiful</strong><span>Miley Cyrus</span></span>
-                  <span class="album-list-services">
-                    <a href="https://open.spotify.com/album/7h7smPzBYx8LOLI3ncM3vQ" aria-label="Something Beautiful by Miley Cyrus on Spotify">Spotify</a>
-                    <a href="https://music.apple.com/us/album/1804974240" aria-label="Something Beautiful by Miley Cyrus on Apple Music">Apple Music</a>
-                  </span>
-                </li>
-                <li>
-                  <span class="album-list-title"><strong>Devotion &amp; The Black Divine</strong><span>anaiis</span></span>
-                  <span class="album-list-services">
-                    <a href="https://open.spotify.com/album/7CojnTD4egy26jrFMeiXKD" aria-label="Devotion &amp; The Black Divine by anaiis on Spotify">Spotify</a>
-                    <a href="https://music.apple.com/us/album/1888308946" aria-label="Devotion &amp; The Black Divine by anaiis on Apple Music">Apple Music</a>
-                  </span>
-                </li>
-                <li>
-                  <span class="album-list-title"><strong>LUX</strong><span>Rosalía</span></span>
-                  <span class="album-list-services">
-                    <a href="https://open.spotify.com/album/3SUEJULSGgBDG1j4GQhfYY" aria-label="LUX by Rosalía on Spotify">Spotify</a>
-                    <a href="https://music.apple.com/us/album/1848167516" aria-label="LUX by Rosalía on Apple Music">Apple Music</a>
-                  </span>
-                </li>
-                <li>
-                  <span class="album-list-title"><strong>Tranquilizer</strong><span>Oneohtrix Point Never</span></span>
-                  <span class="album-list-services">
-                    <a href="https://open.spotify.com/album/4nOjUCw5rOroJp1JHcLZau" aria-label="Tranquilizer by Oneohtrix Point Never on Spotify">Spotify</a>
-                    <a href="https://music.apple.com/us/album/1840747238" aria-label="Tranquilizer by Oneohtrix Point Never on Apple Music">Apple Music</a>
-                  </span>
-                </li>
-                <li>
-                  <span class="album-list-title"><strong>Let God Sort ’Em Out</strong><span>Clipse</span></span>
-                  <span class="album-list-services">
-                    <a href="https://open.spotify.com/album/17ScNnJ0lSWajodZaRpHdQ" aria-label="Let God Sort ’Em Out by Clipse on Spotify">Spotify</a>
-                    <a href="https://music.apple.com/us/album/1825917340" aria-label="Let God Sort ’Em Out by Clipse on Apple Music">Apple Music</a>
-                  </span>
-                </li>
-                <li>
-                  <span class="album-list-title"><strong>SABLE, fABLE</strong><span>Bon Iver</span></span>
-                  <span class="album-list-services">
-                    <a href="https://open.spotify.com/album/3L3UjpXtom6T0Plt1j6l1T" aria-label="SABLE, fABLE by Bon Iver on Spotify">Spotify</a>
-                    <a href="https://music.apple.com/us/album/1791161215" aria-label="SABLE, fABLE by Bon Iver on Apple Music">Apple Music</a>
-                  </span>
-                </li>
-                <li>
-                  <span class="album-list-title"><strong>Through the Wall</strong><span>Rochelle Jordan</span></span>
-                  <span class="album-list-services">
-                    <a href="https://open.spotify.com/album/1vTquD47VNHtfuc5tVLI98" aria-label="Through the Wall by Rochelle Jordan on Spotify">Spotify</a>
-                    <a href="https://music.apple.com/us/album/1824330589" aria-label="Through the Wall by Rochelle Jordan on Apple Music">Apple Music</a>
-                  </span>
-                </li>
-                <li>
-                  <span class="album-list-title"><strong>Don’t Tap the Glass</strong><span>Tyler, the Creator</span></span>
-                  <span class="album-list-services">
-                    <a href="https://open.spotify.com/album/66dOCZnzAEgxWpG8DVjoUv" aria-label="Don’t Tap the Glass by Tyler, the Creator on Spotify">Spotify</a>
-                    <a href="https://music.apple.com/us/album/1828766736" aria-label="Don’t Tap the Glass by Tyler, the Creator on Apple Music">Apple Music</a>
-                  </span>
-                </li>
-                <li>
-                  <span class="album-list-title"><strong>I Love My Computer</strong><span>Ninajirachi</span></span>
-                  <span class="album-list-services">
-                    <a href="https://open.spotify.com/album/77CZUF57sYqgtznUe3OikQ" aria-label="I Love My Computer by Ninajirachi on Spotify">Spotify</a>
-                    <a href="https://music.apple.com/us/album/1824602984" aria-label="I Love My Computer by Ninajirachi on Apple Music">Apple Music</a>
-                  </span>
-                </li>
-                <li>
-                  <span class="album-list-title"><strong>Baby</strong><span>Dijon</span></span>
-                  <span class="album-list-services">
-                    <a href="https://open.spotify.com/album/3hKlec1wgYVJcI0YvwCFJB" aria-label="Baby by Dijon on Spotify">Spotify</a>
-                    <a href="https://music.apple.com/us/album/1832337743" aria-label="Baby by Dijon on Apple Music">Apple Music</a>
-                  </span>
-                </li>
-                <li>
-                  <span class="album-list-title"><strong>Cancionera</strong><span>Natalia Lafourcade</span></span>
-                  <span class="album-list-services">
-                    <a href="https://open.spotify.com/album/4gqGuqjdi0io8D0vgMPczu" aria-label="Cancionera by Natalia Lafourcade on Spotify">Spotify</a>
-                    <a href="https://music.apple.com/us/album/1801618079" aria-label="Cancionera by Natalia Lafourcade on Apple Music">Apple Music</a>
-                  </span>
-                </li>
-                <li>
-                  <span class="album-list-title"><strong>Black British Music</strong><span>Jim Legxacy</span></span>
-                  <span class="album-list-services">
-                    <a href="https://open.spotify.com/album/0uqw8DmJjWCODFySYWx47f" aria-label="Black British Music by Jim Legxacy on Spotify">Spotify</a>
-                    <a href="https://music.apple.com/us/album/1822840203" aria-label="Black British Music by Jim Legxacy on Apple Music">Apple Music</a>
-                  </span>
-                </li>
-              </ol>
-            </details>
           </li>
-          <li class="cover-year-card">
-            <div class="cover-year-actions">
-              <a href="music.html">All years</a>
-              <a href="album-of-the-year-2024.pdf" download="Album-of-the-Year-2024.pdf">Download poster (PDF)</a>
-            </div>
-            <p class="cover-hint" id="poster-2024-hint">Select a cover to listen on Spotify or Apple Music.</p>
-            <div class="cover-poster" id="poster-2024" role="group" aria-label="2024 album covers" aria-describedby="poster-2024-hint">
+          <li>
+            <a class="album-tile" href="?year=2024" aria-label="Open the 2024 album collection">
               <img src="album-of-the-year-2024.webp" width="680" height="960" loading="lazy" decoding="async" alt="">
-              <a class="cover-open-link" href="?year=2024" aria-label="Open the 2024 album collection"></a>
-              <button type="button" class="cover-spot" aria-label="Endlessness by Nala Sinephro" aria-haspopup="dialog" style="--cover-column: 0; --cover-row: 0" data-title="Endlessness" data-artist="Nala Sinephro" data-spotify="51CQQ3tQLRZlZJZ5jcpoGE" data-apple="1752836259" data-album="01"></button>
-              <button type="button" class="cover-spot" aria-label="Bird’s Eye by Ravyn Lenae" aria-haspopup="dialog" style="--cover-column: 1; --cover-row: 0" data-title="Bird’s Eye" data-artist="Ravyn Lenae" data-spotify="1uE3dRPe3SrGdNhd1nWlSa" data-apple="1743852410" data-album="02"></button>
-              <button type="button" class="cover-spot" aria-label="Imaginal Disk by Magdalena Bay" aria-haspopup="dialog" style="--cover-column: 2; --cover-row: 0" data-title="Imaginal Disk" data-artist="Magdalena Bay" data-spotify="2Htq1sHgmdGffojIBM6Q1s" data-apple="1751414757" data-album="03"></button>
-              <button type="button" class="cover-spot" aria-label="Only God Was Above Us by Vampire Weekend" aria-haspopup="dialog" style="--cover-column: 3; --cover-row: 0" data-title="Only God Was Above Us" data-artist="Vampire Weekend" data-spotify="1W04wu2W4OIcuiNc5AMB3y" data-apple="1728945682" data-album="04"></button>
-              <button type="button" class="cover-spot" aria-label="BRAT by Charli xcx" aria-haspopup="dialog" style="--cover-column: 0; --cover-row: 1" data-title="BRAT" data-artist="Charli xcx" data-spotify="2lIZef4lzdvZkiiCzvPKj7" data-apple="1739079974" data-album="05"></button>
-              <button type="button" class="cover-spot" aria-label="My Method Actor by Nilüfer Yanya" aria-haspopup="dialog" style="--cover-column: 1; --cover-row: 1" data-title="My Method Actor" data-artist="Nilüfer Yanya" data-spotify="4BBVZgRsWeNVgGmub6LY3p" data-apple="1743430197" data-album="06"></button>
-              <button type="button" class="cover-spot" aria-label="Fearless Movement by Kamasi Washington" aria-haspopup="dialog" style="--cover-column: 2; --cover-row: 1" data-title="Fearless Movement" data-artist="Kamasi Washington" data-spotify="0Jy18n9qpKS4RyDYmaPpdL" data-apple="1729582490" data-album="07"></button>
-              <button type="button" class="cover-spot" aria-label="Silence Is Loud by Nia Archives" aria-haspopup="dialog" style="--cover-column: 3; --cover-row: 1" data-title="Silence Is Loud" data-artist="Nia Archives" data-spotify="7aIsJRcf04ZeFiU1Fa70Cq" data-apple="1729389430" data-album="08"></button>
-              <button type="button" class="cover-spot" aria-label="Two Star &amp; the Dream Police by Mk.gee" aria-haspopup="dialog" style="--cover-column: 0; --cover-row: 2" data-title="Two Star &amp; the Dream Police" data-artist="Mk.gee" data-spotify="6DlLdXBGCsSDPOV8R2pCl7" data-apple="1882613139" data-album="09"></button>
-              <button type="button" class="cover-spot" aria-label="The Great American Bar Scene by Zach Bryan" aria-haspopup="dialog" style="--cover-column: 1; --cover-row: 2" data-title="The Great American Bar Scene" data-artist="Zach Bryan" data-spotify="1U0Z7QjSzlg3gMeUOuUldz" data-apple="1819829616" data-album="10"></button>
-              <button type="button" class="cover-spot" aria-label="Dunya by Mustafa" aria-haspopup="dialog" style="--cover-column: 2; --cover-row: 2" data-title="Dunya" data-artist="Mustafa" data-spotify="16sGrLUTzqz0Z43j9qMn8S" data-apple="1746818527" data-album="11"></button>
-              <button type="button" class="cover-spot" aria-label="CHROMAKOPIA by Tyler, the Creator" aria-haspopup="dialog" style="--cover-column: 3; --cover-row: 2" data-title="CHROMAKOPIA" data-artist="Tyler, the Creator" data-spotify="0U28P0QVB1QRxpqp5IHOlH" data-apple="1776500452" data-album="12"></button>
-              <button type="button" class="cover-spot" aria-label="Cascade by Floating Points" aria-haspopup="dialog" style="--cover-column: 0; --cover-row: 3" data-title="Cascade" data-artist="Floating Points" data-spotify="4IYnAmZ8GvmNFF2ZxxKT8L" data-apple="1752875352" data-album="13"></button>
-              <button type="button" class="cover-spot" aria-label="Prelude to Ecstasy by The Last Dinner Party" aria-haspopup="dialog" style="--cover-column: 1; --cover-row: 3" data-title="Prelude to Ecstasy" data-artist="The Last Dinner Party" data-spotify="1ycq58KRtWt3wFtbuIkvLn" data-apple="1712721350" data-album="14"></button>
-              <button type="button" class="cover-spot" aria-label="GNX by Kendrick Lamar" aria-haspopup="dialog" style="--cover-column: 2; --cover-row: 3" data-title="GNX" data-artist="Kendrick Lamar" data-spotify="0hvT3yIEysuuvkK73vgdcW" data-apple="1781316864" data-album="15"></button>
-              <button type="button" class="cover-spot" aria-label="HIT ME HARD AND SOFT by Billie Eilish" aria-haspopup="dialog" style="--cover-column: 3; --cover-row: 3" data-title="HIT ME HARD AND SOFT" data-artist="Billie Eilish" data-spotify="7aJuG4TFXa2hmE4z1yxc3n" data-apple="1739659134" data-album="16"></button>
-              <button type="button" class="cover-spot" aria-label="ORQUÍDEAS by Kali Uchis" aria-haspopup="dialog" style="--cover-column: 0; --cover-row: 4" data-title="ORQUÍDEAS" data-artist="Kali Uchis" data-spotify="5U20AVSsUvycGtWip4XQfo" data-apple="1710860376" data-album="17"></button>
-              <button type="button" class="cover-spot" aria-label="King of the Mischievous South Vol. 2 by Denzel Curry" aria-haspopup="dialog" style="--cover-column: 1; --cover-row: 4" data-title="King of the Mischievous South Vol. 2" data-artist="Denzel Curry" data-spotify="6LoDd1G8en4TcqdSg7yqrV" data-apple="1746800438" data-album="18"></button>
-              <button type="button" class="cover-spot" aria-label="Romance by Fontaines D.C." aria-haspopup="dialog" style="--cover-column: 2; --cover-row: 4" data-title="Romance" data-artist="Fontaines D.C." data-spotify="287QQ922OsJYh8aFNGdJG5" data-apple="1737990072" data-album="19"></button>
-              <button type="button" class="cover-spot" aria-label="Glimmer of God by Jean Dawson" aria-haspopup="dialog" style="--cover-column: 3; --cover-row: 4" data-title="Glimmer of God" data-artist="Jean Dawson" data-spotify="2sdEcm60h3HBZkd5k7SkRh" data-apple="1773193822" data-album="20"></button>
-            </div>
-            <span class="album-caption cover-gallery-caption"><span class="album-year">2024</span><a class="cover-open-label album-format" href="?year=2024" aria-hidden="true" tabindex="-1">Open 2024</a></span>
-          </li>
-          <li>
-            <a href="album-of-the-year-2023.pdf" aria-label="Album of the Year 2023, printable PDF">
-              <img src="album-of-the-year-2023.webp" width="680" height="960" loading="lazy" decoding="async" alt="Album of the Year 2023 poster">
-              <span class="album-caption"><span class="album-year">2023</span><span class="album-format">Printable PDF</span></span>
+              <span>2024</span>
             </a>
           </li>
           <li>
-            <a href="album-of-the-year-2022.pdf" aria-label="Album of the Year 2022, printable PDF">
-              <img src="album-of-the-year-2022.webp" width="680" height="960" loading="lazy" decoding="async" alt="Album of the Year 2022 poster">
-              <span class="album-caption"><span class="album-year">2022</span><span class="album-format">Printable PDF</span></span>
+            <a class="album-tile" href="?year=2023" aria-label="Open the 2023 album collection">
+              <img src="album-of-the-year-2023.webp" width="680" height="960" loading="lazy" decoding="async" alt="">
+              <span>2023</span>
             </a>
           </li>
           <li>
-            <a href="album-of-the-year-2021.pdf" aria-label="Album of the Year 2021, printable PDF">
-              <img src="album-of-the-year-2021.webp" width="680" height="960" loading="lazy" decoding="async" alt="Album of the Year 2021 poster">
-              <span class="album-caption"><span class="album-year">2021</span><span class="album-format">Printable PDF</span></span>
+            <a class="album-tile" href="?year=2022" aria-label="Open the 2022 album collection">
+              <img src="album-of-the-year-2022.webp" width="680" height="960" loading="lazy" decoding="async" alt="">
+              <span>2022</span>
             </a>
           </li>
           <li>
-            <a href="album-of-the-year-2020.pdf" aria-label="Album of the Year 2020, printable PDF">
-              <img src="album-of-the-year-2020.webp" width="680" height="960" loading="lazy" decoding="async" alt="Album of the Year 2020 poster">
-              <span class="album-caption"><span class="album-year">2020</span><span class="album-format">Printable PDF</span></span>
+            <a class="album-tile" href="?year=2021" aria-label="Open the 2021 album collection">
+              <img src="album-of-the-year-2021.webp" width="680" height="960" loading="lazy" decoding="async" alt="">
+              <span>2021</span>
             </a>
           </li>
           <li>
-            <a href="album-of-the-year-2019.pdf" aria-label="Album of the Year 2019, printable PDF">
-              <img src="album-of-the-year-2019.webp" width="680" height="960" loading="lazy" decoding="async" alt="Album of the Year 2019 poster">
-              <span class="album-caption"><span class="album-year">2019</span><span class="album-format">Printable PDF</span></span>
+            <a class="album-tile" href="?year=2020" aria-label="Open the 2020 album collection">
+              <img src="album-of-the-year-2020.webp" width="680" height="960" loading="lazy" decoding="async" alt="">
+              <span>2020</span>
             </a>
           </li>
           <li>
-            <a href="album-of-the-year-2018.pdf" aria-label="Album of the Year 2018, printable PDF">
-              <img src="album-of-the-year-2018.webp" width="680" height="960" loading="lazy" decoding="async" alt="Album of the Year 2018 poster">
-              <span class="album-caption"><span class="album-year">2018</span><span class="album-format">Printable PDF</span></span>
+            <a class="album-tile" href="?year=2019" aria-label="Open the 2019 album collection">
+              <img src="album-of-the-year-2019.webp" width="680" height="960" loading="lazy" decoding="async" alt="">
+              <span>2019</span>
+            </a>
+          </li>
+          <li>
+            <a class="album-tile" href="?year=2018" aria-label="Open the 2018 album collection">
+              <img src="album-of-the-year-2018.webp" width="680" height="960" loading="lazy" decoding="async" alt="">
+              <span>2018</span>
             </a>
           </li>
         </ul>
+      </section>
+      <section class="year-view" id="year-view" aria-labelledby="music-title" hidden>
+        <div class="year-actions">
+          <a href="music.html">All years</a>
+          <a id="year-download" download>Download poster (PDF)</a>
+        </div>
+        <p class="year-hint" id="year-hint">Select a cover to listen on Spotify or Apple Music.</p>
+        <div class="year-poster" id="year-poster" role="group" aria-describedby="year-hint">
+          <img width="680" height="960" alt="">
+        </div>
       </section>
       <div class="music-content">
         <section>
@@ -334,43 +148,73 @@
       <p>&copy; <span data-year></span> &middot; <a href="mailto:elena.herold@uni-mannheim.de">Email</a></p>
     </div>
   </footer>
-  <dialog class="cover-dialog" id="album-listening-dialog" aria-labelledby="cover-album-title" aria-describedby="cover-album-artist">
+  <dialog class="listening-dialog" id="album-listening-dialog" aria-labelledby="cover-album-title" aria-describedby="cover-album-artist">
     <h2 id="cover-album-title"></h2>
     <p id="cover-album-artist"></p>
-    <div class="cover-actions">
+    <div class="listening-actions">
       <a id="cover-spotify" autofocus>Spotify</a>
       <a id="cover-apple">Apple Music</a>
       <form method="dialog"><button type="submit">Close</button></form>
     </div>
   </dialog>
+  <script type="application/json" id="album-data">{"2018":[["Kacey Musgraves","Golden Hour","7f6xPqyaolTiziKf5R5Z0c","1440918116",[5.198,10.862,19.34,13.684]],["Blood Orange","Negro Swan","7bvmGyFDwpHNRRRZJ0AHvn","1413298173",[28.08,10.862,19.34,13.684]],["Kali Uchis","Isolation","4EPQtdq6vvwxuYeQTrwDVY","1358285249",[50.962,10.862,19.34,13.684]],["Janelle Monáe","Dirty Computer","2PjlaxlMunGOUvcRzlTbtE","1350021308",[73.843,10.862,19.34,13.684]],["MGMT","Little Dark Age","7GjVWG39IOj4viyWplJV4H","1334814526",[5.198,28.355,19.34,13.684]],["ROSALÍA","El Mal Querer","355bjCHzRJztCzaG5Za4gq","1436309944",[28.08,28.355,19.34,13.684]],["Saba","CARE FOR ME","6Te111t5gDZ7W94myHRqUt","1756822263",[50.962,28.355,19.34,13.684]],["George Clanton","Slide","5bBMiaWBlqdbq7eW5XCyz1","1455019501",[73.843,28.355,19.34,13.684]],["Pusha T","DAYTONA","07bIdDDe3I3hhWpxU6tuBp","1388853738",[5.198,45.849,19.34,13.684]],["Ariana Grande","Sweetener","3tx8gQqWbGwqIGZHqDNrGe","1399202900",[28.08,45.849,19.34,13.684]],["Travis Scott","ASTROWORLD","5qeikHFUgeO8f8HXm8k4cA","1421658111",[50.962,45.849,19.34,13.684]],["SOPHIE","OIL OF EVERY PEARL’S UN-INSIDES","6ukR0pBrFXIXdQgLWAhK7J","1709023350",[73.843,45.849,19.34,13.684]],["Denzel Curry","TA13OO","6idVoBWP2mt1qoMtASm3gc","1408388537",[5.198,63.346,19.34,13.684]],["Mitski","Be the Cowboy","42cH7mrkfljkqkxA2Ip9Xq","1373892692",[28.08,63.346,19.34,13.684]],["JID","DiCaprio 2","5QTC2PR0kH8CbzlgLczD1M","1445470764",[50.962,63.346,19.34,13.684]],["Earl Sweatshirt","Some Rap Songs","66at85wgO2pu5CccvqUF6i","1442399872",[73.843,63.346,19.34,13.684]],["Beach House","7","4qftBBO7pnYlek3mRENIvM","1353635536",[5.198,80.839,19.34,13.684]],["JPEGMAFIA","Veteran","1fYyCEIwsTc70HqpQff9Bw","1818406054",[28.08,80.839,19.34,13.684]],["KIDS SEE GHOSTS","KIDS SEE GHOSTS","6pwuKxMUkNg673KETsXPUV","1396710872",[50.962,80.839,19.34,13.684]],["Snail Mail","Lush","2ZlrWJ4Ev4DhG6mRo5h1AP","1586493976",[73.843,80.839,19.34,13.684]]],"2019":[["Little Simz","GREY Area","3Z8Df4ghTJ7afEWkurB2I1","1444318578",[5.198,10.862,19.34,13.684]],["Charli XCX","Charli","386IqvSuljaZsMjwDGGdLj","1468263361",[28.08,10.862,19.34,13.684]],["Tyler, the Creator","IGOR","5zi7WsKlIiUXv09tbGLKsE","1463409338",[50.962,10.862,19.34,13.684]],["Lana Del Rey","Norman Fucking Rockwell!","5XpEKORZ4y6OrCZSKsi46A","1474669063",[73.843,10.862,19.34,13.684]],["Caroline Polachek","Pang","4ClyeVlAKJJViIyfVW0yQD","1482421639",[5.198,28.355,19.34,13.684]],["James Blake","Assume Form","1LJE8ppunlaafUQzNJsxl2","1447513857",[28.08,28.355,19.34,13.684]],["Weyes Blood","Titanic Rising","0Cuqhgy8vm96JEkBY3polk","1450550344",[50.962,28.355,19.34,13.684]],["Rapsody","Eve","4W5qCJNSN3oNHB986TdO9S","1476020071",[73.843,28.355,19.34,13.684]],["JPEGMAFIA","All My Heroes Are Cornballs","5ilsl5R2lGACTnPZMKIp7o","1478336484",[5.198,45.849,19.34,13.684]],["Ariana Grande","thank u, next","2fYhqwDWXjbpjaIJPEfKFw","1450333975",[28.08,45.849,19.34,13.684]],["OG Keemo","Geist","0UgIK6eyeoVXELrTRD7etb","1680065299",[50.962,45.849,19.34,13.684]],["BROCKHAMPTON","GINGER","1jToVugwBEzcak8gJNZG2f","1476858989",[73.843,45.849,19.34,13.684]],["FKA twigs","MAGDALENE","3DMR3yM5crnt1dG9lLaMTZ","1477652618",[5.198,63.346,19.34,13.684]],["Lizzo","Cuz I Love You","03GhhXKmJAZ7F0EdI5O9Eo","1478343718",[28.08,63.346,19.34,13.684]],["Kevin Abstract","ARIZONA BABY","6wi40lIjhukePWyXRKY7qO","1460702037",[50.962,63.346,19.34,13.684]],["Solange","When I Get Home","4WF4HvVT7VjGnVjxjoCR6w","1454595364",[73.843,63.346,19.34,13.684]],["Angel Olsen","All Mirrors","7t7tfXDhXiQpAV2uNfYWWG","1472009368",[5.198,80.839,19.34,13.684]],["Megan Thee Stallion","Fever","5WLquTz7nUnsHCj80b6wci","1463430388",[28.08,80.839,19.34,13.684]],["Billie Eilish","When We All Fall Asleep, Where Do We Go?","0S0KGZnfBGSIssfF54WSJh","1450695723",[50.962,80.839,19.34,13.684]],["Dorian Electra","Flamboyant","4svcCm5yRZtKE0tXn4n1cn","1464724121",[73.843,80.839,19.34,13.684]]],"2020":[["Perfume Genius","Set My Heart on Fire Immediately","6daEdTBi1hyFQgmsnR7oRr","1586464318",[5.198,10.862,19.34,13.684]],["The Weeknd","After Hours","6VNeYVnmOIPeWtyhsIfEQy","1499378108",[28.08,10.862,19.34,13.684]],["HAIM","Women in Music Pt. III","79thwyFL6Uo6rgTp3YWEAf","1500345235",[50.962,10.862,19.34,13.684]],["Lianne La Havas","Lianne La Havas","1CqNrKEv2fhF7mudTXrydV","1545263511",[73.843,10.862,19.34,13.684]],["Charli XCX","how i’m feeling now","3a9qH2VEsSiOZvMrjaS0Nu","1513162098",[5.198,28.355,19.34,13.684]],["Chloe x Halle","Ungodly Hour","2HIaUwS0PTUeqFFYHBBGAN","1512283811",[28.08,28.355,19.34,13.684]],["Rina Sawayama","SAWAYAMA","7IJE5DT48h9M7eiUMUGKq4","1732550395",[50.962,28.355,19.34,13.684]],["Phoebe Bridgers","Punisher","2xECuqnvvmVktV7UO8Dd3s","1504699857",[73.843,28.355,19.34,13.684]],["SAULT","Untitled (Black Is)","0GPmuVuCdC5hCsiuy1wXle","1518680087",[5.198,49.318,9.544,6.753]],["SAULT","Untitled (Rise)","0K8jX7CLwxJaML5iXdxveF","1531056843",[14.999,49.318,9.544,6.753]],["Amaarae","The Angel You Don’t Know","1cceIhCQ8R79pwy8jbZFqE","1535188307",[28.08,45.849,19.34,13.684]],["Freddie Gibbs & The Alchemist","Alfredo","0aekYX1ALNkZ713PMNrWWx","1513978902",[50.962,45.849,19.34,13.684]],["Dua Lipa","Future Nostalgia","5lKlFlReHOLShQKyRv6AL9","1538003494",[73.843,45.849,19.34,13.684]],["Adrianne Lenker","songs","2Qt8Z1LB3Fsrf6nhBNsvUJ","1526437437",[5.198,63.346,19.34,13.684]],["Joji","Nectar","5EzDhyNZuO7kuaABHwbBKX","1724875820",[28.08,63.346,19.34,13.684]],["Yves Tumor","Heaven to a Tortured Mind","00R4y0gymycDUv9IVY7VvO","1494929769",[50.962,63.346,19.34,13.684]],["Run the Jewels","RTJ4","74LenWKjMdGa2qJiI1sxwT","1518054890",[73.843,63.346,19.34,13.684]],["070 Shake","Modus Vivendi","1PCwiCVNp2V1Jcp8hSUEyB","1495833777",[5.198,80.839,19.34,13.684]],["The Strokes","The New Abnormal","2xkZV2Hl1Omi8rk2D7t5lN","1498121188",[28.08,80.839,19.34,13.684]],["21 Savage & Metro Boomin","Savage Mode II","6wTyGUWGCilBFZ837k5aRi","1534209957",[50.962,80.839,19.34,13.684]],["Against All Logic","2017–2019","75vFTgDgdfVhbniLoyCNKh","1786907258",[73.843,80.839,19.34,13.684]]],"2021":[["Japanese Breakfast","Jubilee","1uD1kdwTWH1DZQZqGKz6rY","1553364590",[5.198,10.862,19.34,13.684]],["Little Simz","Sometimes I Might Be Introvert","4nOym5RKE8Opauf3rMxPAW","1561184260",[28.08,10.862,19.34,13.684]],["Floating Points, Pharoah Sanders & London Symphony Orchestra","Promises","3ShtO5VCYa3ctlR5uzLWBa","gb/1550124058",[50.962,10.862,19.34,13.684]],["Cassandra Jenkins","An Overview on Phenomenal Nature","","6829794329",[73.843,10.862,19.34,13.684]],["Magdalena Bay","Mercurial World","1ERrUvG31thFCxdwWUoJrY","1570541671",[5.198,28.355,19.34,13.684]],["Jazmine Sullivan","Heaux Tales","5g9YhHW8tE7Tcslgxsk5u9","1547280994",[28.08,28.355,19.34,13.684]],["James Blake","Friends That Break Your Heart","1zNtJFMCNIyT0X19jpcI3j","1576612480",[50.962,28.355,19.34,13.684]],["Nala Sinephro","Space 1.8","51HFfu3GhuXa4VUnlpJJy8","1576882000",[73.843,28.355,19.34,13.684]],["slowthai","TYRON","7qE3WaOVAAIxgH8WtjbBBj","1538562860",[5.198,45.849,19.34,13.684]],["St. Vincent","Daddy’s Home","654KFpNOZ26Hj9luu7aKeM","1552955481",[28.08,45.849,19.34,13.684]],["Olivia Rodrigo","SOUR","7bYichzvtYHdjF8HF69dyA","1560734944",[50.962,45.849,19.34,13.684]],["BROCKHAMPTON","ROADRUNNER","5iwHnTMSgzypmxdmQOr7if","1560866859",[73.843,45.849,19.34,13.684]],["Self Esteem","Prioritise Pleasure","3deYkKY5fduV6kZgZAnEjq","1570664978",[5.198,63.346,19.34,13.684]],["Vince Staples","Vince Staples","2suR5CCbtL2Wq8ShFo8rFr","1573961041",[28.08,63.346,19.34,13.684]],["The War on Drugs","I Don’t Live Here Anymore","69jQsPvJzMvcb2fGqI2qaB","1576851901",[50.962,63.346,19.34,13.684]],["Lucy Dacus","Home Video","2nwfSapJ3YIq7Ofad4Vuh1","1586471742",[73.843,63.346,19.34,13.684]],["Silk Sonic","An Evening with Silk Sonic","4VZ7jhV0wHpoNPCB7Vmiml","1611637679",[5.198,80.839,19.34,13.684]],["Yebba","Dawn","3CogjJSvRqbIQuNJVR2JcP","1582539407",[28.08,80.839,19.34,13.684]],["Dijon","Absolutely","4E691gbRgo2Zb6ToII2DWO","1591107486",[50.962,80.839,19.34,13.684]],["Wolf Alice","Blue Weekend","1zt521PK0lam6J79DNMIJi","1554144723",[73.843,80.839,19.34,13.684]]],"2022":[["Sudan Archives","Natural Brown Prom Queen","1QSo9HgowUqAc5BI3AdkqN","1631632022",[5.198,10.862,19.34,13.684]],["Angel Olsen","Big Time","02R7PREL8nCr02CEYLy7YH","1612533349",[28.08,10.862,19.34,13.684]],["ROSALÍA","MOTOMAMI","6jbtHi5R0jMXoliU2OS0lo","1607918350",[50.962,10.862,19.34,13.684]],["Beyoncé","RENAISSANCE","6FJxoadUE4JNVwWHghBwnb","1630005298",[73.843,10.862,19.34,13.684]],["SZA","SOS","07w0rG5TETcyihsEIZR3qG","1658650093",[5.198,28.355,19.34,13.684]],["Weyes Blood","And in the Darkness, Hearts Aglow","1hngVRZt95TrqPqXoJzQ4A","1643062187",[28.08,28.355,19.34,13.684]],["JID","The Forever Story","43YVfKljZXPVm7QUUdGjBV","1637738689",[50.962,28.355,19.34,13.684]],["Black Country, New Road","Ants From Up There","21xp7NdU1ajmO1CX0w2Egd","1586070259",[73.843,28.355,19.34,13.684]],["FKA twigs","CAPRISONGS","5IubZbuFhSwJyCJrdRFgkJ","1603753230",[5.198,45.849,19.34,13.684]],["Ari Lennox","age/sex/location","7dE9Pf7HRgMOCeVSWnA9ZC","1639000185",[28.08,45.849,19.34,13.684]],["Bilderbuch","Gelb ist das Feld","23fKDizmGwxZ5t4SVesYDJ","1615803112",[50.962,45.849,19.34,13.684]],["Mitski","Laurel Hell","4rcinMUHEWOxpIwJo2sf22","1589295663",[73.843,45.849,19.34,13.684]],["WESTSIDE BOOGIE","More Black Superheroes","5vEoVfNUIb14lEGgAfzkMx","1628877601",[5.198,63.346,19.34,13.684]],["The Weeknd","Dawn FM","2nLOHgzXzwFEpl62zAgCEC","1603171516",[28.08,63.346,19.34,13.684]],["Kendrick Lamar","Mr. Morale & the Big Steppers","1atjqOZTCdrjxjMyCPZc2g","1623854804",[50.962,63.346,19.34,13.684]],["Steve Lacy","Gemini Rights","4tRInpsZkScWnp3UWcdLTq","1631909576",[73.843,63.346,19.34,13.684]],["Beth Orton","Weather Alive","4LukTKZB3A6mp2jaed8x64","1783197760",[5.198,80.839,19.34,13.684]],["Smino","Luv 4 Rent","6dtDTbVBQ9QwsNaqEnjsOT","1650489417",[28.08,80.839,19.34,13.684]],["Beach House","Once Twice Melody","7wnba9y32Hz9e28D6cSn8O","gb/1592324846",[50.962,80.839,19.34,13.684]],["Alvvays","Blue Rev","1dShPPoxXfzbjFO1jIHJZz","1651269389",[73.843,80.839,19.34,13.684]]],"2023":[["Caroline Polachek","Desire, I Want to Turn Into You","22PkV1Le9P3X4RY4xtmK0q","1669095245",[5.198,10.862,19.34,13.684]],["Amaarae","Fountain Baby","3dKdkVeR6hPjAOH5K2nYTh","1687179861",[28.08,10.862,19.34,13.684]],["Zach Bryan","Zach Bryan","6PbnGueEO6LGodPfvNldYf","1703216858",[50.962,10.862,19.34,13.684]],["Sampha","Lahai","0oKro6GftR6X0sk7fVH7T8","1702662891",[73.843,10.862,19.34,13.684]],["boygenius","the record","0e9GjrztzBw8oMC6n2CDeI","1666138312",[5.198,28.355,19.34,13.684]],["Cleo Sol","Gold","67DWn1tZ245gendegv7Ioz","1708971575",[28.08,31.821,9.544,6.753]],["Cleo Sol","Heaven","6aWsHOGYXoEY1kxnxGMLwU","1706762000",[37.881,31.821,9.544,6.753]],["George Clanton","Ooh Rap I Ya","2kvz9frUn3LUK83imD2BQS","1698350329",[50.962,28.355,19.34,13.684]],["Tinashe","BB/ANG3L","3VT4AfG7KWjVwkJ7NP62hX","6769156468",[73.843,28.355,19.34,13.684]],["Sufjan Stevens","Javelin","2KqSL3vLfyVO7rrZJL9tUs","1700723922",[5.198,45.849,19.34,13.684]],["Daniel Caesar","NEVER ENOUGH","2z9lM6LDS58F70IGyQ1XMK","1681329711",[28.08,45.849,19.34,13.684]],["McKinley Dixon","Beloved! Paradise! Jazz!?","79cZfoRuFR4M6y8Fcn58E3","1721068151",[50.962,45.849,19.34,13.684]],["Olivia Rodrigo","GUTS","1xJHno7SmdVtZAtXbdbDZp","1694386825",[73.843,45.849,19.34,13.684]],["King Krule","Space Heavy","36tUlc8fGxaUTv4cLmC9UJ","1676615857",[5.198,63.346,19.34,13.684]],["Romy","Mid Air","7vQRJ5q9b0c4gKrsh9yIhE","1688051982",[28.08,63.346,19.34,13.684]],["Mitski","The Land Is Inhospitable and So Are We","2Cn1d2KgbkAqbZCJ1RzdkA","1697335341",[50.962,63.346,19.34,13.684]],["ANOHNI","My Back Was a Bridge for You to Cross","4g6x7cqgxfkuqA8lfvIKMf","1682979289",[73.843,63.346,19.34,13.684]],["Ana Frango Elétrico","Me Chama de Gato Que Eu Sou Sua","","1700639465",[5.198,80.839,19.34,13.684]],["Grian Chatten","Chaos for the Fly","3hadx7OFGz7bkM28BJjt2Z","1783175513",[28.08,80.839,19.34,13.684]],["Carly Rae Jepsen","The Loveliest Time","0uZGqTQiNjfuiPAaCWZ7Ma","1697646383",[50.962,80.839,19.34,13.684]],["Slowdive","everything is alive","2jSmcj39eQiU76EbMGuxS0","1688456129",[73.843,80.839,19.34,13.684]]],"2024":[["Nala Sinephro","Endlessness","51CQQ3tQLRZlZJZ5jcpoGE","1752836259",[5.198,10.862,19.34,13.684]],["Ravyn Lenae","Bird’s Eye","1uE3dRPe3SrGdNhd1nWlSa","1743852410",[28.08,10.862,19.34,13.684]],["Magdalena Bay","Imaginal Disk","2Htq1sHgmdGffojIBM6Q1s","1751414757",[50.962,10.862,19.34,13.684]],["Vampire Weekend","Only God Was Above Us","1W04wu2W4OIcuiNc5AMB3y","1728945682",[73.843,10.862,19.34,13.684]],["Charli xcx","BRAT","2lIZef4lzdvZkiiCzvPKj7","1739079974",[5.198,28.355,19.34,13.684]],["Nilüfer Yanya","My Method Actor","4BBVZgRsWeNVgGmub6LY3p","1743430197",[28.08,28.355,19.34,13.684]],["Kamasi Washington","Fearless Movement","0Jy18n9qpKS4RyDYmaPpdL","1729582490",[50.962,28.355,19.34,13.684]],["Nia Archives","Silence Is Loud","7aIsJRcf04ZeFiU1Fa70Cq","1729389430",[73.843,28.355,19.34,13.684]],["Mk.gee","Two Star & the Dream Police","6DlLdXBGCsSDPOV8R2pCl7","1882613139",[5.198,45.849,19.34,13.684]],["Zach Bryan","The Great American Bar Scene","1U0Z7QjSzlg3gMeUOuUldz","1819829616",[28.08,45.849,19.34,13.684]],["Mustafa","Dunya","16sGrLUTzqz0Z43j9qMn8S","1746818527",[50.962,45.849,19.34,13.684]],["Tyler, the Creator","CHROMAKOPIA","0U28P0QVB1QRxpqp5IHOlH","1776500452",[73.843,45.849,19.34,13.684]],["Floating Points","Cascade","4IYnAmZ8GvmNFF2ZxxKT8L","1752875352",[5.198,63.346,19.34,13.684]],["The Last Dinner Party","Prelude to Ecstasy","1ycq58KRtWt3wFtbuIkvLn","1712721350",[28.08,63.346,19.34,13.684]],["Kendrick Lamar","GNX","0hvT3yIEysuuvkK73vgdcW","1781316864",[50.962,63.346,19.34,13.684]],["Billie Eilish","HIT ME HARD AND SOFT","7aJuG4TFXa2hmE4z1yxc3n","1739659134",[73.843,63.346,19.34,13.684]],["Kali Uchis","ORQUÍDEAS","5U20AVSsUvycGtWip4XQfo","1710860376",[5.198,80.839,19.34,13.684]],["Denzel Curry","King of the Mischievous South Vol. 2","6LoDd1G8en4TcqdSg7yqrV","1746800438",[28.08,80.839,19.34,13.684]],["Fontaines D.C.","Romance","287QQ922OsJYh8aFNGdJG5","1737990072",[50.962,80.839,19.34,13.684]],["Jean Dawson","Glimmer of God","2sdEcm60h3HBZkd5k7SkRh","1773193822",[73.843,80.839,19.34,13.684]]],"2025":[["Annahstasia","Tether","3SBuk7ZuXQCJQ6IfrOPfyz","1797843755",[5.198,10.862,19.34,13.684]],["Bad Bunny","Debí Tirar Más Fotos","5K79FLRUCSysQnVESLcTdb","1787022393",[28.08,10.862,19.34,13.684]],["Saya Gray","Saya","4w5yIvQJ8vlxDnMyN8A8qE","1755473266",[50.962,10.862,19.34,13.684]],["GEESE","Getting Killed","0eeXb23yMW6EaIgm63xxPC","1818548779",[73.843,10.862,19.34,13.684]],["FKA twigs","Eusexua","3o1TOhMkU5FFMSJMDhXfdF","1767658574",[5.198,28.355,19.34,13.684]],["JADE","That’s Showbiz Baby!","4Q1Rf1xZ5OiQcCFnSAHdeE","1813142774",[28.08,28.355,19.34,13.684]],["Kali Uchis","Sincerely,","2XhNukk6jDysbSRL7VsqYb","1804747038",[50.962,28.355,19.34,13.684]],["Nourished by Time","The Passionate Ones","5Y3SsoA0yibZh5946vXgKS","1807286924",[73.843,28.355,19.34,13.684]],["Miley Cyrus","Something Beautiful","7h7smPzBYx8LOLI3ncM3vQ","1804974240",[5.198,45.849,19.34,13.684]],["anaiis","Devotion & The Black Divine","7CojnTD4egy26jrFMeiXKD","1888308946",[28.08,45.849,19.34,13.684]],["Rosalía","LUX","3SUEJULSGgBDG1j4GQhfYY","1848167516",[50.962,45.849,19.34,13.684]],["Oneohtrix Point Never","Tranquilizer","4nOjUCw5rOroJp1JHcLZau","1840747238",[73.843,45.849,19.34,13.684]],["Clipse","Let God Sort ’Em Out","17ScNnJ0lSWajodZaRpHdQ","1825917340",[5.198,63.346,19.34,13.684]],["Bon Iver","SABLE, fABLE","3L3UjpXtom6T0Plt1j6l1T","1791161215",[28.08,63.346,19.34,13.684]],["Rochelle Jordan","Through the Wall","1vTquD47VNHtfuc5tVLI98","1824330589",[50.962,63.346,19.34,13.684]],["Tyler, the Creator","Don’t Tap the Glass","66dOCZnzAEgxWpG8DVjoUv","1828766736",[73.843,63.346,19.34,13.684]],["Ninajirachi","I Love My Computer","77CZUF57sYqgtznUe3OikQ","1824602984",[5.198,80.839,19.34,13.684]],["Dijon","Baby","3hKlec1wgYVJcI0YvwCFJB","1832337743",[28.08,80.839,19.34,13.684]],["Natalia Lafourcade","Cancionera","4gqGuqjdi0io8D0vgMPczu","1801618079",[50.962,80.839,19.34,13.684]],["Jim Legxacy","Black British Music","0uqw8DmJjWCODFySYWx47f","1822840203",[73.843,80.839,19.34,13.684]]]}</script>
   <script>
-    const poster2024 = document.getElementById('poster-2024');
-    const listeningDialog = document.getElementById('album-listening-dialog');
-    function openAlbum(cover) {
-      const { title, artist, spotify, apple } = cover.dataset;
-      document.getElementById('cover-album-title').textContent = title;
-      document.getElementById('cover-album-artist').textContent = artist;
-      document.getElementById('cover-spotify').href = 'https://open.spotify.com/album/' + spotify;
-      document.getElementById('cover-apple').href = 'https://music.apple.com/us/album/' + apple;
-      cover.focus({ preventScroll: true });
-      listeningDialog.showModal();
-    }
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const year = params.get('year');
+      if (!/^(201[89]|202[0-5])$/.test(year || '')) return;
+      const albums = JSON.parse(document.getElementById('album-data').textContent)[year];
+      if (!albums) return;
+      const gallery = document.getElementById('album-collection');
+      const view = document.getElementById('year-view');
+      const poster = document.getElementById('year-poster');
+      const download = document.getElementById('year-download');
+      const dialog = document.getElementById('album-listening-dialog');
+      const heading = document.getElementById('music-title');
+      const spotifyLink = document.getElementById('cover-spotify');
+      const appleLink = document.getElementById('cover-apple');
+      const yearTitle = 'Album of the Year ' + year;
+      const posterFile = 'album-of-the-year-' + year;
+      heading.textContent = yearTitle;
+      document.title = yearTitle + ' — Elena Herold';
+      gallery.hidden = true;
+      document.querySelector('.music-content').hidden = true;
+      view.hidden = false;
+      poster.setAttribute('aria-label', year + ' album covers');
+      poster.querySelector('img').src = posterFile + '.webp';
+      download.href = posterFile + '.pdf';
+      download.download = 'Album-of-the-Year-' + year + '.pdf';
 
-    poster2024.addEventListener('click', event => {
-      const cover = event.target.closest('.cover-spot');
-      if (cover) openAlbum(cover);
-    });
+      function openAlbum(cover, album) {
+        const [artist, title, spotify, apple] = album;
+        const search = encodeURIComponent(artist + ' ' + title);
+        document.getElementById('cover-album-title').textContent = title;
+        document.getElementById('cover-album-artist').textContent = artist;
+        spotifyLink.href = spotify ? 'https://open.spotify.com/album/' + spotify : 'https://open.spotify.com/search/' + search;
+        spotifyLink.textContent = spotify ? 'Spotify' : 'Find on Spotify';
+        const applePath = apple && (apple.includes('/') ? apple.replace('/', '/album/') : 'us/album/' + apple);
+        appleLink.href = applePath ? 'https://music.apple.com/' + applePath : 'https://music.apple.com/us/search?term=' + search;
+        appleLink.textContent = apple ? 'Apple Music' : 'Find on Apple Music';
+        cover.focus({ preventScroll: true });
+        dialog.showModal();
+      }
 
-    const albumView = new URLSearchParams(location.search);
-    if (albumView.get('year') === '2024') {
-      document.body.classList.add('album-year-view');
-      document.querySelector('.page-title h1').textContent = 'Album of the Year 2024';
-      document.title = 'Album of the Year 2024 — Elena Herold';
-      document.querySelector('.album-collection').removeAttribute('aria-labelledby');
-      const albumNumber = albumView.get('album');
-      const cover = [...poster2024.querySelectorAll('.cover-spot')].find(button => button.dataset.album === albumNumber);
-      if (cover) openAlbum(cover);
-    }
+      let deepLink;
+      albums.forEach((album, index) => {
+        const [artist, title, , , bounds] = album;
+        const [left, top, width, height] = bounds;
+        const cover = document.createElement('button');
+        cover.type = 'button';
+        cover.className = 'cover-spot';
+        cover.setAttribute('aria-label', title + ' by ' + artist);
+        cover.setAttribute('aria-haspopup', 'dialog');
+        Object.assign(cover.style, { left: left + '%', top: top + '%', width: width + '%', height: height + '%' });
+        cover.addEventListener('click', () => openAlbum(cover, album));
+        poster.append(cover);
+        if (String(index + 1).padStart(2, '0') === params.get('album')) deepLink = [cover, album];
+      });
+      if (deepLink) openAlbum(...deepLink);
+    })();
   </script>
 </body>
 </html>
